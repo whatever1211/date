@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Sunday 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    height:100vh;
+    background:#0f0c29;
+    color:white;
+}
+
+/* ANIMATED BACKGROUND */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#ff4d88,transparent 25%),
+    radial-gradient(circle at bottom right,#8f5cff,transparent 25%),
+    radial-gradient(circle at center,#ff8dc7,transparent 30%),
+    linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+
+    animation:bgMove 15s ease infinite alternate;
+    z-index:-3;
+}
+
+@keyframes bgMove{
+    0%{
+        filter:hue-rotate(0deg);
+        transform:scale(1);
+    }
+
+    100%{
+        filter:hue-rotate(20deg);
+        transform:scale(1.1);
+    }
+}
+
+/* STARS */
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:0.2;
+    }
+    50%{
+        opacity:1;
+    }
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+    position:absolute;
+    color:#ff77aa;
+    font-size:18px;
+    animation:float 10s linear infinite;
+    opacity:0.5;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+
+    20%{
+        opacity:0.5;
+    }
+
+    100%{
+        transform:translateY(-120vh) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* PAGE SYSTEM */
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:1s cubic-bezier(.77,0,.18,1);
+    padding:20px;
+}
+
+.hidden{
+    opacity:0;
+    transform:scale(1.2);
+    pointer-events:none;
+}
+
+.active{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* GLASS CARD */
+
+.card{
+    width:100%;
+    max-width:760px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    border-radius:35px;
+
+    padding:50px;
+
+    box-shadow:
+    0 0 40px rgba(255,105,180,0.2),
+    0 0 100px rgba(143,92,255,0.15);
+
+    animation:fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* TITLES */
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:5rem;
+    text-align:center;
+    margin-bottom:10px;
+
+    background:linear-gradient(90deg,#fff,#ffb6d9);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    text-align:center;
+    color:#ffe5f1;
+    margin-bottom:40px;
+    font-size:1.1rem;
+}
+
+/* FORM */
+
+.section{
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    margin-bottom:12px;
+    color:#ffd8eb;
+    font-weight:500;
+    font-size:1rem;
+}
+
+select{
+    width:100%;
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.12);
+
+    color:white;
+
+    font-size:1rem;
+
+    backdrop-filter:blur(10px);
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+select:hover{
+    background:rgba(255,255,255,0.18);
+}
+
+option{
+    color:black;
+}
+
+/* BUTTONS */
+
+.button-group{
+    display:flex;
+    gap:18px;
+    margin-top:35px;
+}
+
+button{
+    flex:1;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.primary-btn{
+    background:linear-gradient(135deg,#ff4d88,#ff7eb3);
+
+    color:white;
+
+    box-shadow:0 0 20px rgba(255,77,136,0.5);
+}
+
+.secondary-btn{
+    background:rgba(255,255,255,0.12);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.03);
+
+    box-shadow:0 10px 25px rgba(255,105,180,0.3);
+}
+
+/* INVITATION CARD */
+
+.invitation-card{
+    position:relative;
+
+    overflow:hidden;
+}
+
+.invitation-title{
+    text-align:center;
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:4rem;
+
+    margin-bottom:25px;
+
+    color:#fff;
+}
+
+.timeline{
+    position:relative;
+}
+
+.event{
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    padding:22px;
+
+    border-radius:22px;
+
+    margin-bottom:18px;
+
+    transition:0.4s;
+}
+
+.event:hover{
+    transform:translateX(8px) scale(1.02);
+
+    background:rgba(255,255,255,0.12);
+}
+
+.time{
+    color:#ffb3d1;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+}
+
+.footer{
+    margin-top:35px;
+
+    text-align:center;
+
+    color:#ffe7f3;
+
+    font-style:italic;
+
+    font-size:1.1rem;
+}
+
+/* TYPEWRITER */
+
+.typewriter{
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:2px solid white;
+    width:0;
+    animation:
+    typing 4s steps(40,end) forwards,
+    blink .7s infinite;
+}
+
+@keyframes typing{
+    to{
+        width:100%;
+    }
+}
+
+@keyframes blink{
+    50%{
+        border-color:transparent;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .title{
+        font-size:3.5rem;
+    }
+
+    .invitation-title{
+        font-size:3rem;
+    }
+
+    .card{
+        padding:30px;
+    }
+
+    .button-group{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+    <div class="card">
+
+        <h1 class="title">Sunday With Me?</h1>
+
+        <p class="subtitle typewriter">
+            Let's create our perfect little romantic adventure ✨
+        </p>
+
+        <div class="section">
+
+            <label>🌞 Afternoon Activity (13h00 - 17h00)</label>
+
+            <select id="afternoon">
+                <option value="">Choose one</option>
+                <option>Luxury café date ☕</option>
+                <option>Movie together 🎬</option>
+                <option>Picnic under the sky 🧺</option>
+                <option>Shopping & matching outfits 🛍️</option>
+                <option>Arcade challenge 🎮</option>
+                <option>Walk around the city 🌆</option>
+            </select>
+
+        </div>
+
+        <div class="section">
+
+            <label>🍽️ Dinner Time (17h30 - 19h00)</label>
+
+            <select id="dinner">
+                <option value="">Choose one</option>
+                <option>Korean BBQ 🇰🇷</option>
+                <option>Sushi date 🍣</option>
+                <option>Fancy Italian dinner 🍝</option>
+                <option>Hotpot together 🍲</option>
+                <option>Street food adventure 🌮</option>
+            </select>
+
+        </div>
+
+        <div class="section">
+
+            <label>🌙 Evening Activity (19h30 - 22h00)</label>
+
+            <select id="evening">
+                <option value="">Choose one</option>
+                <option>Night walk 🌃</option>
+                <option>Watch the stars ✨</option>
+                <option>Ice cream date 🍦</option>
+                <option>Rooftop chill 🍸</option>
+                <option>Games & cuddles 🎲</option>
+            </select>
+
+        </div>
+
+        <div class="button-group">
+
+            <button class="primary-btn" onclick="createInvitation()">
+                Create Our Dream Date 💖
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page hidden" id="page2">
+
+    <div class="card invitation-card">
+
+        <h2 class="invitation-title">
+            Our Sunday Together 💖
+        </h2>
+
+        <div class="timeline">
+
+            <div class="event">
+                <div class="time">13h00 - 17h00</div>
+                <div id="resultAfternoon"></div>
+            </div>
+
+            <div class="event">
+                <div class="time">17h30 - 19h00</div>
+                <div id="resultDinner"></div>
+            </div>
+
+            <div class="event">
+                <div class="time">19h30 - 22h00</div>
+                <div id="resultEvening"></div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Every moment with you becomes my favorite memory ✨
+        </div>
+
+        <div class="button-group">
+
+            <button class="secondary-btn" onclick="goBack()">
+                ⬅ Edit Date
+            </button>
+
+            <button class="primary-btn" onclick="acceptDate()">
+                ❤️ Accept Date
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+
+function createInvitation(){
+
+    const afternoon =
+        document.getElementById('afternoon').value;
+
+    const dinner =
+        document.getElementById('dinner').value;
+
+    const evening =
+        document.getElementById('evening').value;
+
+    if(!afternoon || !dinner || !evening){
+
+        alert("Choose all activities first 💖");
+
+        return;
+    }
+
+    document.getElementById('resultAfternoon').innerHTML =
+        afternoon;
+
+    document.getElementById('resultDinner').innerHTML =
+        dinner;
+
+    document.getElementById('resultEvening').innerHTML =
+        evening;
+
+    document.getElementById('page1')
+        .classList.replace('active','hidden');
+
+    document.getElementById('page2')
+        .classList.replace('hidden','active');
+}
+
+function goBack(){
+
+    document.getElementById('page2')
+        .classList.replace('active','hidden');
+
+    document.getElementById('page1')
+        .classList.replace('hidden','active');
+}
+
+function acceptDate(){
+
+    alert(
+`💖 DATE CONFIRMED 💖
+
+Sunday is officially ours now ✨`
+    );
+}
+
+/* STARS */
+
+for(let i=0;i<120;i++){
+
+    const star = document.createElement('div');
+
+    star.classList.add('star');
+
+    star.style.left = Math.random()*100 + '%';
+
+    star.style.top = Math.random()*100 + '%';
+
+    star.style.animationDelay =
+        Math.random()*3 + 's';
+
+    star.style.opacity = Math.random();
+
+    document.body.appendChild(star);
+}
+
+/* HEARTS */
+
+function createHeart(){
+
+    const heart = document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML = '❤';
+
+    heart.style.left =
+        Math.random()*100 + 'vw';
+
+    heart.style.fontSize =
+        (Math.random()*20 + 10) + 'px';
+
+    heart.style.animationDuration =
+        (Math.random()*6 + 6) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },12000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>

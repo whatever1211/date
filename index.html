@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Date Invitation 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- BG -->
+  <div class="bg"></div>
+  <!-- FIRST LAYER SCREEN -->
+  <div id="dateScreen">
+    <!-- ORBS -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <!-- CARD -->
+    <div class="question-box">
+      <h1>Do you want to go on a date with me? 💖</h1>
+    </div>
+    <button id="noBtn">No</button>
+    <button id="yesBtn">Yes ✨</button>
+  </div>
+  <div id="mainContent">
+    <div class="page active" id="page1">
+
+    <div class="card">
+
+      <h1 class="title">Sunday With Me?</h1>
+
+      <p class="subtitle typewriter">
+          Let's create our perfect little romantic adventure ✨
+      </p>
+
+      <div class="section">
+
+          <label>🌞 Afternoon Activity (13h00 - 17h00)</label>
+
+          <select id="afternoon">
+              <option value="">Choose one</option>
+              <option>Chill café date ☕</option>
+              <option>Arcade challenge 🎮</option>
+              <option>Movie together 🎬</option>
+              <option>Pottery workshop & painting 🎨</option>
+              <option>Picnic under the sky 🧺</option>
+              <option>Shopping & matching outfits 🛍️</option>
+              <option>Walk around the city 🌆</option>
+          </select>
+
+      </div>
+
+      <div class="section">
+
+          <label>🍽️ Dinner Time (17h30 - 19h00)</label>
+
+          <select id="dinner">
+              <option value="">Choose one</option>
+              <option>Korean BBQ 🇰🇷</option>
+              <option>Chicken attack 🍗</option>
+              <option>Fancy Italian dinner 🍝</option>
+              <option>Hotpot together 🍲</option>
+              <option>Grill steak 🥢</option>
+              <option>Street food adventure 🌮</option>
+              <option>Sea food 🐌</option>
+          </select>
+
+      </div>
+
+      <div class="section">
+
+          <label>🌙 Evening Activity (19h30 - 22h00)</label>
+
+          <select id="evening">
+              <option value="">Choose one</option>
+              <option>Night walk 🌃</option>
+              <option>Watch the stars ✨</option>
+              <option>Ice cream date 🍦</option>
+              <option>Rooftop chill 🍸</option>
+              <option>Boardgames & cuddles 🎲</option>
+              <option>Live acoustic music café 🎶</option>
+              <option>Lake-side trà đá & people watching 🧋</option>
+          </select>
+
+      </div>
+
+      <div class="button-group">
+
+          <button class="primary-btn" onclick="createInvitation()">
+              Create Our Dream Date 💖
+          </button>
+
+      </div>
+
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page hidden" id="page2">
+
+  <div class="card invitation-card">
+
+      <h2 class="invitation-title">
+          Our Sunday Together 💖
+      </h2>
+
+      <div class="timeline">
+
+          <div class="event">
+              <div class="time">13h00 - 17h00</div>
+              <div id="resultAfternoon"></div>
+          </div>
+
+          <div class="event">
+              <div class="time">17h30 - 19h00</div>
+              <div id="resultDinner"></div>
+          </div>
+
+          <div class="event">
+              <div class="time">19h30 - 22h00</div>
+              <div id="resultEvening"></div>
+          </div>
+
+      </div>
+
+      <div class="footer">
+          Every moment with you becomes my favorite memory ✨
+      </div>
+
+      <div class="button-group">
+
+          <button class="secondary-btn" onclick="goBack()">
+              ⬅ Edit Date
+          </button>
+
+          <button class="primary-btn" onclick="acceptDate()">
+              ❤️ Accept Date
+          </button>
+
+      </div>
+
+  </div>
+
+</div>
+  </div>
+  <script src="first-screen.js"></script>
+  <script src="flowers.js"></script>
+  <script src="invite.js"></script>
+</body>
+</html>
